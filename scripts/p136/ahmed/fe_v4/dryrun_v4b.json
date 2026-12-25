@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "n_rows": 400,
+ "n_errors": 0,
+ "merge": {
+  "untouched": 12,
+  "gentle": 0,
+  "aggressive": 0,
+  "no_pc": 388
+ },
+ "secs": 97,
+ "families": [
+  "derivation",
+  "frag2",
+  "analog_struct",
+  "model_views",
+  "fragnet"
+ ],
+ "total_secs": 98.7
+}

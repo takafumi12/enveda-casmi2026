@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "n_rows": 400,
+ "n_diag": 40,
+ "n_errors": 0,
+ "merge": {
+  "untouched": 0,
+  "gentle": 0,
+  "aggressive": 0,
+  "no_pc": 400
+ },
+ "mean_list_len_processed": 24.175,
+ "mean_n_cand": 148.425,
+ "mean_n_gen": 15.625,
+ "secs": 137,
+ "families": [
+  "derivation",
+  "frag2",
+  "analog_struct",
+  "model_views"
+ ],
+ "total_secs": 138.5
+}

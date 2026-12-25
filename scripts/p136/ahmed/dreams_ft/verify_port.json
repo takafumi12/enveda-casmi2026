@@ -1,0 +1,175 @@
+{
+ "reference_strict_load": {
+  "missing": [],
+  "unexpected": []
+ },
+ "port_load_report": {
+  "missing": [],
+  "unexpected": [],
+  "dropped_duplicate": [
+   "fourier_enc.Fourier frequencies"
+  ],
+  "ssl_head_keys": [
+   "ff_out.ff.0.weight",
+   "ff_out.ff.0.bias",
+   "ro_out.weight"
+  ],
+  "ssl_heads_loaded": true,
+  "n_tensors": 67,
+  "n_params_loaded": 116051429,
+  "fourier_b_maxdiff_vs_recomputed": 0.0,
+  "global_step": 71500,
+  "epoch": 6
+ },
+ "ckpt_args": {
+  "dropout": 0.1,
+  "att_dropout": 0.1,
+  "residual_dropout": 0.1,
+  "ff_dropout": 0.1,
+  "max_peaks_n": 60,
+  "frac_masks": 0.3,
+  "mask_val": -1,
+  "mask_prec": false,
+  "mask_peaks": true,
+  "mask_intens_strategy": "intens_p",
+  "focal_loss_gamma": 5.0,
+  "ret_order_loss_w": 0.2,
+  "mz_shift_aug_p": 0.2,
+  "mz_shift_aug_max": 50.0,
+  "lr": 0.0001,
+  "batch_size": 256
+ },
+ "params": {
+  "backbone": 95543384,
+  "with_ssl_heads": 116045432
+ },
+ "batch": {
+  "B": 16,
+  "n_tokens": 61,
+  "real_peaks": [
+   2,
+   60,
+   60,
+   23,
+   47,
+   60,
+   32,
+   12,
+   9,
+   60,
+   60,
+   60,
+   60,
+   4,
+   8,
+   3
+  ]
+ },
+ "float64_cpu": {
+  "tokens_direct_vs_original": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel": 0.0,
+   "ref_absmax": 9.602465241417944
+  },
+  "tokens_key_vs_original": {
+   "max_abs": 1.7985612998927536e-14,
+   "mean_abs": 9.38192744738003e-16,
+   "max_rel": 8.076872504148014e-12,
+   "ref_absmax": 9.602465241417944
+  },
+  "tokens_key_vs_original_incl_pad": {
+   "max_abs": 1.7985612998927536e-14,
+   "mean_abs": 7.267859665222282e-16,
+   "max_rel": 8.076872504148014e-12,
+   "ref_absmax": 12.237178107655003
+  },
+  "ssl_logits_key_vs_original": {
+   "max_abs": 2.842170943040401e-14,
+   "mean_abs": 1.5071094201170317e-15,
+   "max_rel": 1.2490009027033011e-11,
+   "ref_absmax": 15.12944441198182
+  },
+  "ssl_argmax_agree": 1.0,
+  "precursor_emb_cos_min": 0.9999999999999996
+ },
+ "float32_gpu": {
+  "tokens_direct_vs_original": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel": 0.0,
+   "ref_absmax": 9.602511405944824
+  },
+  "tokens_key_vs_original": {
+   "max_abs": 8.463859558105469e-06,
+   "mean_abs": 6.615097731810238e-07,
+   "max_rel": 0.004905624780803919,
+   "ref_absmax": 9.602511405944824
+  },
+  "tokens_key_vs_original_incl_pad": {
+   "max_abs": 8.463859558105469e-06,
+   "mean_abs": 4.788311684933433e-07,
+   "max_rel": 0.004905624780803919,
+   "ref_absmax": 12.237775802612305
+  },
+  "ssl_logits_key_vs_original": {
+   "max_abs": 1.811981201171875e-05,
+   "mean_abs": 1.5468724541278789e-06,
+   "max_rel": 0.007753259968012571,
+   "ref_absmax": 15.129243850708008
+  },
+  "ssl_argmax_agree": 1.0,
+  "precursor_emb_cos_min": 0.9999998807907104
+ },
+ "graphormer_s": {
+  "s_real_min": 2.3545846939086914,
+  "s_real_max": 3.68703293800354,
+  "s_real_std": 0.13115912675857544,
+  "s_pad": 3.861457347869873,
+  "s_mask_token": 2.8473217487335205,
+  "within_spectrum_spread_median": 0.31322336196899414,
+  "within_spectrum_spread_max": 1.2973768711090088
+ },
+ "bf16_autocast_fp32_fourier_fp32_attn": {
+  "tokens": {
+   "max_abs": 0.06088881194591522,
+   "mean_abs": 0.00631032045930624,
+   "max_rel": 32.455074310302734,
+   "ref_absmax": 8.931784629821777
+  },
+  "prec_emb_cos_min": 0.9999722838401794,
+  "ssl_argmax_agree_vs_fp32": 0.9729729294776917
+ },
+ "bf16_autocast_bf16_fourier_ffn_fp32_attn": {
+  "tokens": {
+   "max_abs": 0.08004379272460938,
+   "mean_abs": 0.008627002127468586,
+   "max_rel": 42.550289154052734,
+   "ref_absmax": 8.931784629821777
+  },
+  "prec_emb_cos_min": 0.9999343156814575,
+  "ssl_argmax_agree_vs_fp32": 0.9680589437484741
+ },
+ "bf16_autocast_fp32_fourier_bf16_attn": {
+  "tokens": {
+   "max_abs": 0.06569495797157288,
+   "mean_abs": 0.007048806641250849,
+   "max_rel": 33.9802131652832,
+   "ref_absmax": 8.931784629821777
+  },
+  "prec_emb_cos_min": 0.9999635815620422,
+  "ssl_argmax_agree_vs_fp32": 0.9729729294776917
+ },
+ "fourier_chunked_vs_full_maxabs": 4.410743713378906e-06,
+ "collate_paths": {
+  "spec_mz_maxdiff": 0.0,
+  "prec_maxdiff": 0.0,
+  "logits_maxdiff": 9.834766387939453e-07,
+  "logits_absmax": 1.3071991205215454
+ },
+ "dreams_fp_params": {
+  "total": 121555540,
+  "new": 26012156
+ },
+ "secs": 15
+}

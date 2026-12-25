@@ -1,0 +1,16 @@
+.venv/
+.venv_*/
+/data
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+artifacts/
+experiments/
+# コンペデータ (rules §7 で再配布禁止) 由来の表と、Kaggle ページの転載は入れない
+*.parquet
+submission.csv
+*_submission.csv
+reference/pages/
+reference/discussions/

@@ -1,0 +1,487 @@
+# Data Registry のファイルの対応 (機械用)。説明は data-registry.md、更新は scripts/data_registry.py add / refresh で (手で hash を書かない)
+version: 0
+files:
+- id: train
+  path: data/raw/train.parquet
+  kind: source
+  section: §1
+  made_by: コンペの配布 (data/raw/SHA256SUMS)
+  prop: PROP-001
+  frozen: true
+  sha256: 9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-001 登録
+- id: test_visible
+  path: data/raw/test.parquet
+  kind: source
+  section: §1
+  made_by: コンペの配布 (可視の test は train の抜粋のダミー、統計に使わない)
+  prop: PROP-001
+  frozen: true
+  sha256: 2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-001 登録
+- id: label_keys
+  path: data/processed/label_keys.parquet
+  kind: derived
+  section: §1
+  made_by: scripts/make_label_keys.py
+  prop: PROP-001
+  sha256: b8e2fda16eaeaebc0942ad600fa844a177d2c9dada80c66dcd9d5c3c892a6b35
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-001 登録
+- id: train_meta
+  path: data/processed/train_meta.parquet
+  kind: derived
+  section: §1
+  made_by: scripts/build_train_meta.py
+  prop: PROP-001
+  sha256: b32daf0577b4fca961cbd42ed413141c97892b05a0c5268888460987b8bdde7b
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-001 登録
+- id: pp_v1
+  path: data/processed/spectra/pp_v1.npz
+  kind: derived
+  section: §1
+  made_by: src/casmi/spectra.py の build_store
+  prop: PROP-001
+  sha256: dc57431bbbcd073ac249ffac69c9134b2930ecd01a01d29ad738431fee7ef66d
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-001 登録
+- id: split_v2
+  path: data/processed/splits/split_v2
+  kind: split
+  section: §3
+  made_by: scripts/make_split.py --version split_v2
+  prop: PROP-001
+  frozen: true
+  sha256: cd0dc89e88c02c0623d15a73dad58d0a7ea33d3ee741d9cb8d921d661e576177
+  n_files: 8
+  history:
+  - 2026-11-07 PROP-001 登録
+- id: coconut_2026_10
+  path: data/processed/candidate_db/coconut_2026-10.parquet
+  kind: derived
+  section: §1
+  made_by: scripts/build_coconut.py
+  prop: PROP-002
+  sha256: e5c50f6d1c74ee3850dbc1bbdbf54a348cde239d2e6f4eb94455007a21300f7d
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-002 登録
+- id: q_eval_all_q
+  path: data/processed/p096/fpnet
+  kind: weights
+  section: §2
+  made_by: scripts/p008_fpnet.py (all_q、H・J 抜き)
+  prop: PROP-096
+  glob: fp_*_all_q_s*_last.pt
+  sha256: 63c2a8b4e31c2c8e72774f407ea90e0c9bf3420082acbe8e77615ee641e87d11
+  n_files: 4
+  history:
+  - 2026-11-07 PROP-096 登録
+- id: own_d_eval_dft_v1
+  path: data/processed/p103/s2/dft_v1/own_d_s11/dft_ema.pt
+  kind: weights
+  section: §2
+  made_by: scripts/p102_dft.py (dft_v1、H・J 抜き)
+  prop: PROP-103
+  sha256: d958e2508d408a3f3680afbbb66cc4b1180a5fd21d355163428ece031ade62bc
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-103 登録
+- id: bundle_v5_sub
+  path: data/processed/p112/own_9c
+  kind: bundle
+  section: §2
+  made_by: PROP-112 の資産 (qfull・own D full・fragnet jh・9c′、MANIFEST.json)
+  prop: PROP-112
+  sha256: 4575ee1aafaba70129f5080147cc3297e2c135b7d324ee48841790927b0be0e4
+  n_files: 16
+  history:
+  - 2026-11-07 PROP-112 登録
+- id: delta_p128
+  path: data/processed/p128/c0/models
+  kind: weights
+  section: §2
+  made_by: PROP-128 の並べ替えのモデル δ
+  prop: PROP-128
+  sha256: 1e329341dd03857da07581551a0ed588ff84f643d201e7bfdbe0ae2375491c07
+  n_files: 8
+  history:
+  - 2026-11-07 PROP-128 登録
+- id: h_queries
+  path: data/processed/p103/s2/queries_v1.parquet
+  kind: eval
+  section: §4
+  made_by: 練習問題 H の問い (PROP-103 段 2)
+  prop: PROP-103
+  sha256: 8bd3b93c4df105cc1014b48b900c1943012cf22afb0382f6f6f61acec04a50df
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-103 登録
+- id: jnp_c1
+  path: data/processed/p122/jc1
+  kind: eval
+  section: §4
+  made_by: jnp_c1・J-c1np の参照 (PROP-122)
+  prop: PROP-122
+  sha256: 98db4c6b248f12dc6020d913fe1c4de9a318139fbc27870134c2e0bf6b8d4b93
+  n_files: 3
+  history:
+  - 2026-11-07 PROP-122 登録
+- id: j_c1x
+  path: data/processed/p123/jc1x_e1
+  kind: eval
+  section: §4
+  made_by: J-c1x (PROP-123)
+  prop: PROP-123
+  sha256: 20ee0f07e0153982ebb1b80e9204a0a8c5f83d124c4e5f5708cd0099aa6d4edb
+  n_files: 3
+  history:
+  - 2026-11-07 PROP-123 登録
+- id: mb116
+  path: data/processed/p033/panels/mb116
+  kind: eval
+  section: §4
+  made_by: MB116 (MB32 はこの非ペプチド)
+  prop: PROP-033
+  sha256: 2ccf7f509e8eccb22f3c6417773bced368b4710015b9ae5d3acd215d98c3f4f8
+  n_files: 5
+  history:
+  - 2026-11-07 PROP-033 登録
+- id: mm2a_feats
+  path: data/processed/p111/e1/dprime/mm2a/kroot/kaggle/working/p111_feats.pkl
+  kind: eval
+  section: §4
+  made_by: MM2-A の特徴 (src/casmi/lanes.py の FEATS_MM2A)
+  prop: PROP-111
+  sha256: 116db908a111953a5e2e986fdfe2e161dfc391a7b35b70e2f2739c9dc5e2f3d7
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-111 登録
+- id: ext_enveda180
+  path: data/external/enveda180
+  kind: external
+  section: §1
+  made_by: Zenodo 版 Enveda-180
+  prop: PROP-028
+  mode: exists
+  history:
+  - 2026-11-07 PROP-028 登録
+- id: ext_massbank
+  path: data/external/massbank
+  kind: external
+  section: §1
+  made_by: MassBank 2026.03
+  prop: PROP-028
+  mode: exists
+  history:
+  - 2026-11-07 PROP-028 登録
+- id: ext_open_msms
+  path: data/external/open_msms
+  kind: external
+  section: §1
+  made_by: open_msms (MultiMS2 の部分だけ使う)
+  prop: PROP-110
+  mode: exists
+  history:
+  - 2026-11-07 PROP-110 登録
+- id: roles_v1
+  path: data/processed/splits/roles_v1
+  kind: split
+  section: §3
+  made_by: scripts/p134/roles.py・roles_r95.py・roles_msg.py・roles_alloc.py・roles_tables.py (段 0、p134-rule・p134-roles)
+  prop: PROP-134
+  frozen: true
+  sha256: 79fc5db88f71f90cd0eff5f71a56ecd0957be42fb31599b692ecc26435c0b451
+  n_files: 5
+  history:
+  - 2026-11-07 PROP-134 登録
+- id: fc1_v1
+  path: data/processed/splits/roles_v1/structs.parquet
+  kind: eval
+  section: §4
+  made_by: roles_v1 の role == final の 712 構造 (封印、key の一覧の sha256 2105f921… は roles_v1/meta.json、読む器は casmi.roles.require_fc1_read)
+  prop: PROP-134
+  frozen: true
+  sha256: 1d06b01510ecb56065bf563ec58779a418093a43ef4349c44cb5a6968f2a2e41
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-134 登録
+- id: q_up1
+  path: data/processed/p134/q_up1
+  kind: weights
+  section: §2
+  made_by: scripts/p008_fpnet.py (up1 = train − roles_v1 の excl の行・excl_keys、--no-j-filter、scripts/p134/up1_chain.sh)
+  prop: PROP-134
+  glob: fp_*_all_q_up1_s*_last.pt
+  sha256: 6eed9949e48453b4e4810e7448dc46c29d1d54c4d8d697c7b84b7c025ec1c4e8
+  n_files: 4
+  history:
+  - 2026-11-07 PROP-134 登録
+- id: own_d_up1
+  path: data/processed/p134/dft_up1/own_d_s11/dft_ema.pt
+  kind: weights
+  section: §2
+  made_by: scripts/p102_dft_prep.py --roles + p102_dft.py (up1、seed 11)
+  prop: PROP-134
+  sha256: 259dcb08bca884c0dd5351df61bc845124b93d26f42ab7c7a81c24a2609a87f5
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-134 登録
+- id: fragnet_up1
+  path: data/processed/p134/fn_up1/tables/jh/res/fragnet
+  kind: weights
+  section: §2
+  made_by: scripts/p102_s1_fragnet.py (up1 の行と excl_keys を外す、scripts/p134/fn_up1_prep.py。dir 名 jh は器の読む位置のため)
+  prop: PROP-134
+  sha256: 3c75a14c5b2eb76253458132e58959203647d63946d71f50cad5c9dee90738c0
+  n_files: 12
+  history:
+  - 2026-11-07 PROP-134 登録
+- id: derivation_up1
+  path: data/processed/p134/fn_up1/tables/jh/res/derivation/prior_tables.pkl
+  kind: weights
+  section: §2
+  made_by: fn_up1 の derivation の表 (δ の器は derivation を使わない、記録のため)
+  prop: PROP-134
+  sha256: a8311f423e775cb0ef06e20de5d9803e8498a0c0a24ff59b3b5327c33346dbcf
+  n_files: 1
+  history:
+  - 2026-11-07 PROP-134 登録
+- id: ev1_v1
+  path: data/processed/p134/panels/ev1
+  kind: eval
+  section: §4
+  made_by: scripts/p134/ev1_panel.py (段 2 (a)、roles_v1 の role == dev の 1,571 構造。C1 = q_unit・C2 = J-alt の旧の panel + H の規則)
+  prop: PROP-134
+  sha256: 8a64226dd2c13c4eedc1e3c1bd5d7ebfef677e716dcd2133d0ebbd3865e0a0bd
+  n_files: 3
+  history:
+  - 2026-11-07 PROP-134 登録
+- id: qz_up1
+  path: data/processed/p134/qz
+  kind: derived
+  section: §2
+  made_by: scripts/p134/qz_up1.py (段 2 (b)、Q_up1 の z を H・EV1・守り・e180_rest1172 に、identity は all_q の H と qfull の e180_400 で max |Δz| 0)
+  prop: PROP-134
+  sha256: df072b4b3184c4085955a4b85a2e32ccbe7815e20eec247dfd20d8d206cfe6e6
+  n_files: 24
+  history:
+  - 2026-11-07 PROP-134 登録
+- id: feat117_up1
+  path: data/processed/p134/feat117
+  kind: derived
+  section: §2
+  made_by: scripts/p117_feat.py --up1 (段 2 (c)、A の窓・候補の特徴を Q_up1 の z と up1 の除きで、h・ev1・mm2a_0〜2・mb32・e180_400・e180_rest1172 + h_c1 (R95x)。smoke は p134/feat117_smoke/)
+  prop: PROP-134
+  glob: '*.parquet'
+  sha256: ec5617ec8809ccee35d7d397e161a48a7c07bd2ba640534fdee9687f62641126
+  n_files: 9
+  history:
+  - 2026-11-08 PROP-134 登録
+  - '2026-11-08 PROP-134 取り直し: smoke・前の版を別の dir へ移した (glob が下の dir も数える)'
+- id: feat117_hc1raw
+  path: data/processed/p134/feat117_hc1raw
+  kind: derived
+  section: §2
+  made_by: scripts/p117_feat.py --up1 --lanes h_c1 (段 2 (d)、写しを除かない h_c1 の 354 分子 = 旧 H′ の学習の問いの型)
+  prop: PROP-134
+  glob: '*.parquet'
+  sha256: 0a4cbdf3f2b3df77e6c7b1afbefbdc23e8ee88d16151c03f4efb3c029794d40b
+  n_files: 1
+  history:
+  - 2026-11-08 PROP-134 登録
+- id: a_out_up1
+  path: data/processed/p134/a_out
+  kind: derived
+  section: §2
+  made_by: scripts/p134/hprime.py --mode run + scripts/p134/nb_up1.py (段 2 (d)、H′ を up1 の特徴で、h・h_c1・h_c1raw は OOF、lane は T 組の 4 seed 平均。守りの n_B は up1 の PubChem の上位 50 で数え直し、前の版は p134/a_out_nU_v5/)
+  prop: PROP-134
+  glob: '*.parquet'
+  sha256: 51ab2c177986379fa2e09651b9ef16f792c07e6e05747e9c16cc077308c49adc
+  n_files: 10
+  history:
+  - 2026-11-08 PROP-134 登録
+  - '2026-11-08 PROP-134 取り直し: smoke・前の版を別の dir へ移した (glob が下の dir も数える)'
+- id: smi_up1
+  path: data/processed/p134/smi
+  kind: derived
+  section: §2
+  made_by: scripts/p120_smi.py (scripts/p134/redirect.env、段 2 (e)、up1 の A の集合の候補の SMILES、9 lane)
+  prop: PROP-134
+  glob: '*.parquet'
+  sha256: 4205020d43638d530f186575e553c73de918cc3921a2bf7f112de2a0e64840dd
+  n_files: 9
+  history:
+  - 2026-11-08 PROP-134 登録
+- id: feat120_up1
+  path: data/processed/p134/feat120
+  kind: derived
+  section: §2
+  made_by: scripts/p120_feat.py (redirect、P120G_HTE_EXTRA・P120_NOE1、段 2 (e)、δ の共通 23 列の表、9 lane。e1_raw・e1_rank・e1_gap は NaN)
+  prop: PROP-134
+  glob: '*.parquet'
+  sha256: 60c0a863b448983f0b2be3dabe39144e6d9070bc677e7b345e8c14ff898ce7aa
+  n_files: 9
+  history:
+  - 2026-11-08 PROP-134 登録
+- id: glice_up1
+  path: data/processed/p134/glice
+  kind: derived
+  section: §2
+  made_by: 'scripts/p134/glice_reuse.py (段 2 (e)、GL/ICE の点: 旧の点の使い回し creuse + 足りない候補の GPU の chunk、9 lane)'
+  prop: PROP-134
+  glob: '*/*/*.json'
+  sha256: deb6cbcc65fa8aa53729a26721febaf89d46444984584a03bb5eed073255da83
+  n_files: 171
+  history:
+  - 2026-11-08 PROP-134 登録
+- id: frag_up1
+  path: data/processed/p134/frag
+  kind: derived
+  section: §2
+  made_by: scripts/p120_frag.py (redirect、段 2 (e)、GL/ICE の付かない分子の fragnet の点、9 lane)
+  prop: PROP-134
+  glob: '*.json'
+  sha256: fe99070c3e76003180a0e6f43368a09140cd66890f88362f79a1c304d9a30dc4
+  n_files: 9
+  history:
+  - 2026-11-08 PROP-134 登録
+- id: hfeat_up1
+  path: data/processed/p134/hfeat
+  kind: derived
+  section: §2
+  made_by: scripts/p134/hinj.py (段 2 (f)、注入の 211 列の rec、部品 up1・comp mb116・全 set に up1 の除き 121,666 行、16 chunk。smoke・k4a の dir は glob の外)
+  prop: PROP-134
+  glob: '*_up1/c*of*.pkl'
+  sha256: 05b153a6aee0305db9f0ab96b7daa2f8351357f7156dd754f93edc08e78715c2
+  n_files: 16
+  history:
+  - 2026-11-08 PROP-134 登録
+  - '2026-11-08 PROP-134 取り直し: glob を chunk の pkl だけに (work_* の下の入力のリンクを外す)'
+- id: delta_tab_up1
+  path: data/processed/p134/feat
+  kind: derived
+  section: §2
+  made_by: scripts/p134/delta_tab.py --stage table (段 2 (f)、δ の 150 列の表 = 共通 23 + e1__ 129 + 分子全体 6、9 lane)
+  prop: PROP-134
+  glob: '*.parquet'
+  sha256: 215f3257034ba0976c5a87d957e520bc75379b1982e6bf6a9facfbde8739f9bf
+  n_files: 9
+  history:
+  - 2026-11-08 PROP-134 登録
+- id: delta_up1
+  path: data/processed/p134/fit/models
+  kind: weights
+  section: §2
+  made_by: scripts/p134/fit.py --stage run (段 3 (b)、δ@up1 = δ の作り方を up1 の表で、16 seed、木 191、守りなし)
+  prop: PROP-134
+  glob: '*.txt'
+  sha256: 68e632c5f5ab9ceaf93bca5201d7dba941e0d0fe2e2bde5b7dcdfc29a9bb6634
+  n_files: 16
+  history:
+  - 2026-11-08 PROP-134 登録
+- id: e1w_up1
+  path: data/processed/p134/hfeat
+  kind: derived
+  section: §2
+  made_by: scripts/p134/hinj.py --mode identity (段 3 (a) 案 (i)、engine 1 自身の窓 = pool の窓 + 生成、部品 up1・up1 の除き・pool の train だけ ∩ excl_keys の 7,419 行を落とす、20 job。smoke の dir は glob の外)
+  prop: PROP-134
+  glob: '*_up1_e1w/c*of*.pkl'
+  sha256: 4c747c92a0be740642832ccae8af377bfda98eb5159b75f690928a6db852fcc6
+  n_files: 20
+  history:
+  - 2026-11-08 PROP-134 登録
+- id: e1_up1_w
+  path: data/processed/p134/e1_up1
+  kind: derived
+  section: §2
+  made_by: scripts/p134/e1_up1.py --stage wlanes|wh (段 3 (a)、e1w の窓に 9c′ (H は 5 割りの OOF、4 seed・500 round) の上位 60 を metric key で δ の表の行へ、e1_raw・e1_rank・e1_gap、9 lane)
+  prop: PROP-134
+  glob: '*_w.parquet'
+  sha256: c1248961a9406a8cd5a063ca58eac4322b1625d304d8c2cd92a2367901c42769
+  n_files: 9
+  history:
+  - 2026-11-08 PROP-134 登録
+- id: roles_v2
+  path: data/processed/splits/roles_v2
+  kind: split
+  section: §3
+  made_by: scripts/p133/p_k0_roles2.py (PROP-133 段 0 の K0、roles_v1 から FC1 の C2b を 70 構造足した版、p133-roles2)
+  prop: PROP-133
+  frozen: true
+  sha256: 95ef5db096689a3c75aaa3ed82c33d9a4ca1c1509b62c17f02a5a6c158dfbcc3
+  n_files: 5
+  history:
+  - 2026-11-08 PROP-133 登録
+- id: fc1_v2
+  path: data/processed/splits/roles_v2/structs.parquet
+  kind: eval
+  section: §4
+  made_by: roles_v2 の role == final の 782 構造 (封印、key の一覧の sha256 88d0dee4… は roles_v2/meta.json、読む器は casmi.roles.require_fc1_read)
+  prop: PROP-133
+  frozen: true
+  sha256: 4636cbd0d9c1109bcfb8cc6a573f11a748909d34ab2207ed98e26f812821b673
+  n_files: 1
+  history:
+  - 2026-11-08 PROP-133 登録
+- id: farband_tc_ev1
+  path: data/processed/p138/farband_ev1.parquet
+  kind: derived
+  section: §4
+  made_by: scripts/p138/tc.py → scripts/p138/build_tc_table.py (EV1 1,571 の近さ = roles_v2 upstream との ECFP4 r2 2048 の Tanimoto の最大、同じ key14 を除く。遠い帯の器 src/casmi/farband.py が読む)
+  prop: PROP-138
+  sha256: 5359f67141b5c15750a5bec8856188698a1cca351451575168bacfaaca15b12c
+  n_files: 1
+  history:
+  - 2026-11-11 PROP-138 登録
+- id: p139_n1gl
+  path: data/processed/p139/n1gl
+  kind: derived
+  section: §2
+  made_by: scripts/p139/n1gl.py
+  prop: PROP-139
+  glob: '*.parquet'
+  sha256: b3c2ed839faf6fea122c85000158967ef9d606417355d4be4d1026b40f240a69
+  n_files: 11
+  history:
+  - 2026-11-12 PROP-139 登録
+- id: zpopw_w_ev1
+  path: data/processed/zpopw/ev1_w.parquet
+  kind: derived
+  section: §4
+  made_by: scripts/zpopw/build_weights.py (EV1 1,571 の分子ごとの知名度の重み、C2a・C2b を test 型の知名度の分布へ。casmi.zpopw.SHA_W で内容の sha を固定、評価プロトコル §4.0.4)
+  prop: infra-zpopw
+  sha256: e4dc5da8cc3f724488d9b2aae4292c478e19c0bdf8d6b17b49606ddc72fff59f
+  n_files: 1
+  history:
+  - 2026-11-14 infra-zpopw 登録
+- id: k5_split_p146
+  path: data/processed/p146/k5_split.parquet
+  kind: split
+  section: §5
+  made_by: scripts/p146/k5_split.py
+  prop: PROP-146
+  frozen: true
+  sha256: 03385a5affc64d7a36112f0dce2041c539d48b6e7d0b397469401d591d268c40
+  n_files: 1
+  history:
+  - 2026-11-14 PROP-146 登録
+- id: seal_p146
+  path: experiments/seal/p146_seal_registry.json
+  kind: split
+  section: §5
+  made_by: scripts/p146/k5_split.py
+  prop: PROP-146
+  frozen: true
+  sha256: ac997196892cabc795084912ceef89dfad5ecee41970f087c6751a68d53dae9d
+  n_files: 1
+  history:
+  - 2026-11-14 PROP-146 登録

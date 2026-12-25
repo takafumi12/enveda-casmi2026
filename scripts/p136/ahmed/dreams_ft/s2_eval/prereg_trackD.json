@@ -1,0 +1,38 @@
+{
+ "written": "2026-09-23 16:10 local, before any Track-D evaluation of a DreaMS checkpoint (pilot_d1 still training at step ~11.8k; only its in-training VAL lines were seen)",
+ "models": {
+  "A": "work/fpnet_a.pt",
+  "B": "work/fpnet_b.pt",
+  "D": "work/analysis/dreams_ft/ckpt/pilot_d1.pt (best-EMA checkpoint written by review_fixes/train_dreams_fp.py; selection score 0.5 np-dev single + 0.5 nplib-2000 single)"
+ },
+ "protocol": "frozen v2lib.Evaluator (evalq.parquet, +-10 ppm full-pool windows, average-tie ranks, RR@25) with its own logits recipe: bf16 autocast, bs 128, per-model logits .float() summed in model order A,B,D (sum == ModelBank mean for f.z ranking). Metrics = v2lib.per_structure / metrics / paired_boot (2000 structure resamples, seed 1, 90% CI = 5th-95th pct).",
+ "ensembles": ["A", "B", "D", "A+B", "A+D", "B+D", "A+B+D"],
+ "reference": "A+B",
+ "decision_rule_S2": {
+  "candidates": ["A+B", "A+B+D", "A+D"],
+  "eligibility_of_D_ensembles": [
+   "point gain vs A+B >= +0.02 on np-dev merged window-MRR (per-structure mean, unweighted)",
+   "nplib tempered-weighted (w_temp = exp(0.5 min(g,cap))) single-level paired diff vs A+B: lower 90% CI > -0.005"
+  ],
+  "choice": "among A+B and the eligible D ensembles, the highest np-dev merged window-MRR (unweighted); A+B if no D ensemble is eligible",
+  "report_only": ["np-lock", "npo", "np (all)", "molecule level", "query-level MRR"]
+ },
+ "fp16_check": {
+  "variants": {
+   "bf16": "frozen protocol (training precision of D)",
+   "fp32": "no autocast, TF32 disabled",
+   "fp16": "torch.autocast fp16 = what casmi.fpnet.ModelBank does on T4/P100 (capability < 8); D as loaded (attn_fp32=False -> fp16 SDPA with the Graphormer bias cast to fp16; Fourier features + ff_fourier stay fp32)",
+   "fp16_math": "fp16 with SDPA forced to the MATH backend (kernel-choice sensitivity: the T4 will not use the same SDPA kernel as the RTX 5090)",
+   "fp16_attn32": "fp16 autocast, attention (q.k + bias, softmax, v) in fp32 (candidate safe recipe)"
+  },
+  "reported": "max |logit diff| (and mean, relative to logit sd), non-finite counts, per-query truth-rank agreement, top-1 / top-25 candidate agreement, Spearman of window scores, np-dev single/merged/molecule MRR differences with paired CIs, for D and A+B+D",
+  "fp16_breaks_if": [
+   "any non-finite logit under fp16 (D or A+B+D) on the evaluation set",
+   "|MRR(fp16) - MRR(fp32)| > 0.005 on np-dev single or merged (per-structure, unweighted) for D or for A+B+D",
+   "|MRR(fp16) - MRR(fp16_math)| > 0.005 on np-dev single or merged (kernel sensitivity)"
+  ],
+  "safe_recipe_choice": "if fp16 breaks: the cheapest variant in the order fp16_attn32, fp32 that has no non-finite values and is within 0.005 of fp32 on np-dev single and merged for D and A+B+D; also reported vs bf16 (the training precision)"
+ },
+ "d2_launch_rule": "launch d2 (fresh start, seed 12, same pilot_d1 settings, --steps 50000 --save_every 5000 --final_eval) iff the pilot's final validation (step 20000) is tagged '<- best' (selection score strictly above every earlier validation) AND nvidia-smi shows >= 5.5 GB free VRAM with total staying <= ~21 GB",
+ "caveat_known_in_advance": "D's best checkpoint is selected on np-dev (all 636 lib-9 spectra) + a 2,000-spectrum nplib subset, i.e. on the same structures the decision uses; with ~10 monotone validations the selection bias is expected to be small but it is not zero"
+}

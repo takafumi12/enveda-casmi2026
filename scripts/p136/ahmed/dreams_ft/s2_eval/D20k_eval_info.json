@@ -1,0 +1,128 @@
+{
+ "dckpt": "work/analysis/dreams_ft/s2/pilot_d1_step20k_ema.pt",
+ "dtag": "D20k",
+ "variants": [
+  "bf16"
+ ],
+ "started": "2026-09-23 16:48:37",
+ "torch": "2.14.0+cu130",
+ "cuda": "13.0",
+ "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+ "sha256": {
+  "A": "edccf479a2a2e53461a06bc5e1aee4341b22abb32302c4f6d2c45281000d742a",
+  "B": "6f60a22b3c3b21aa48d47328bb9523bdf07cc004bfb72966e0f9713507c24f2e",
+  "D20k": "8ae5bee2c978f4f01ea7cfe29b514cd3e9112006ab51aa8b13f20e26e9365362"
+ },
+ "dckpt_step": 20000,
+ "dckpt_val": null,
+ "dckpt_bcfg": {
+  "d_fourier": 980,
+  "d_peak": 44,
+  "n_layers": 7,
+  "n_heads": 8,
+  "ff_fourier_depth": 5,
+  "ff_fourier_d": 512,
+  "ff_peak_depth": 1,
+  "dropout": 0.1,
+  "att_dropout": 0.1,
+  "ff_dropout": 0.1,
+  "residual_dropout": 0.1,
+  "graphormer": "key",
+  "pad_mode": "faithful",
+  "fourier_fp32": true,
+  "fourier_chunk": 4096,
+  "fourier_ckpt": true,
+  "attn_fp32": false,
+  "ssl_heads": false
+ },
+ "dckpt_fcfg": {
+  "nbits": 10226,
+  "n_peaks": 60,
+  "neg_shift": true,
+  "cond_target": "prec",
+  "head_hidden": 2048,
+  "head_dropout": 0.1,
+  "n_adduct": 60,
+  "n_elem": 10
+ },
+ "dckpt_args": {
+  "name": "pilot_d1",
+  "seed": 11,
+  "steps": 20000,
+  "bs": 128,
+  "n_peaks": 60,
+  "neg_arm": "control",
+  "attn_bf16": true,
+  "fourier_bf16": false,
+  "ema": 0.999,
+  "lr_backbone": 3e-05,
+  "lr_head": 0.0003
+ },
+ "graphormer_bias": {
+  "abs_max_real": 6.107625961303711,
+  "abs_max_all_tokens": 6.403017044067383,
+  "pct_real": {
+   "p0": 2.916,
+   "p1": 3.614,
+   "p50": 4.234,
+   "p99": 5.176,
+   "p100": 6.108
+  },
+  "within_spectrum_range": {
+   "p50": 1.156,
+   "p90": 1.73,
+   "p99": 2.119,
+   "max": 2.766
+  },
+  "max_abs_rounding_err_fp16": 0.001953125,
+  "max_abs_rounding_err_bf16": 0.015625,
+  "fp16_overflow": false
+ },
+ "timing_secs_evalq": {
+  "D20k_bf16": 6.1
+ },
+ "n_queries": 15517,
+ "activation_absmax_fp16": {},
+ "reproduction": {
+  "A_vs_base_a": {
+   "equal": true,
+   "n": 19017,
+   "n_diff": 0,
+   "max_abs_rank_diff": 0.0,
+   "mrr_1": 0.6800514651324762,
+   "mrr_2": 0.6800514651324762
+  },
+  "B_vs_base_b": {
+   "equal": true,
+   "n": 19017,
+   "n_diff": 0,
+   "max_abs_rank_diff": 0.0,
+   "mrr_1": 0.6791908292873409,
+   "mrr_2": 0.6791908292873409
+  },
+  "A+B_vs_base_ab": {
+   "equal": true,
+   "n": 19017,
+   "n_diff": 0,
+   "max_abs_rank_diff": 0.0,
+   "mrr_1": 0.6864026146695951,
+   "mrr_2": 0.6864026146695951
+  }
+ },
+ "agreement_npdev": {},
+ "modelbank_smoke": {
+  "types": [
+   "FPNet",
+   "FPNet",
+   "DreamsFP"
+  ],
+  "dtype": "torch.bfloat16",
+  "finite": true,
+  "shape": [
+   256,
+   10226
+  ],
+  "max_abs_vs_evaluator_mean_bf16": 0.6666717529296875
+ },
+ "secs_total": 63.5
+}

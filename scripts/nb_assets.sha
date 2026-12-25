@@ -1,0 +1,14 @@
+# PROP-132 R0: NB に埋め込んだ・Dataset に写したファイルの sha256 (凍結。変えるなら同じ commit でここも更新、132b の V1 が検査)
+# 由来: pubfp.py → NB cell 8 / p100_rows.py の QCtx → cell 15 / a121・c125・c127 → Dataset。c128 は worktree 128 だけ (128 の merge の後に足す)
+f590cc578d6ee438e092c30e0b9174fad6c1d399bc7be766a52d20cc7d014b35  src/casmi/channels/pubfp.py
+e4a5d637bc06f4a02c50bb8a3d1d2b43f8a8d57b0078b436ef2ca9d0b3aac5df  scripts/p100_rows.py
+28829bb9da4e3e6b4581b8f0e0f2cf1e8af4b4f77809758d2c47d27031e83b43  scripts/a121/alpha.py
+91dff0a372df9520847382fc6b787ca1cac0751f55ca11df0d41798e9b4bb6ca  scripts/a121/feat.py
+e5a77db227cc3685deb16c7d9e326d0a5fe7b35c6f2c954a029a1b591908c5b8  scripts/a121/head.py
+76bf6cda383d3a9af8e31c77a8beb27d1b394341bbc2e31fd233e0416f7a12d0  scripts/a121/__init__.py
+ab5144e4ff23472536ba4526d5c9bdad5f262e7cb938c88696dc1cbd4e6c036c  scripts/a121/nb.py
+2a1173aa03524daa1933d7f188a6ea3f6c110b3d76a2c6f5dd5d23f95f539595  scripts/c125/feat.py
+106bb017073433bde26da0baeb77ecf8bf91971567b130dd9487ab7f4200e6a2  scripts/c125/__init__.py
+abcf21d9c729586113ff855195f58ee9bf464dcdc19965b1a7b304983472fe94  scripts/c125/nbio.py
+98b22b72d4252cbb3a7caa2a4599e809aecbeb93155980138fb3952893528c17  src/c127/guard.py
+712d5779412dbf6c5c4a307f4af2b63fd966fb6ea1dd771609479e8ed9a50dfb  src/c127/__init__.py

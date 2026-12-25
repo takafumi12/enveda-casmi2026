@@ -1,0 +1,57 @@
+{
+ "rule": {
+  "candidates": [
+   "A+B",
+   "A+B+D",
+   "A+D"
+  ],
+  "eligibility_of_D_ensembles": [
+   "point gain vs A+B >= +0.02 on np-dev merged window-MRR (per-structure mean, unweighted)",
+   "nplib tempered-weighted (w_temp = exp(0.5 min(g,cap))) single-level paired diff vs A+B: lower 90% CI > -0.005"
+  ],
+  "choice": "among A+B and the eligible D ensembles, the highest np-dev merged window-MRR (unweighted); A+B if no D ensemble is eligible",
+  "report_only": [
+   "np-lock",
+   "npo",
+   "np (all)",
+   "molecule level",
+   "query-level MRR"
+  ]
+ },
+ "candidates": {
+  "A+B": {
+   "npdev_merged_unw": 0.6518,
+   "eligible": true,
+   "why": "reference (always eligible)"
+  },
+  "A+B+D20k": {
+   "npdev_merged_unw": 0.6552,
+   "gain_vs_AB_npdev_merged": 0.0034,
+   "cond1_gain_ge_0p02": false,
+   "nplib_wtemp_single_diff": 0.0079,
+   "nplib_wtemp_single_lo90": 0.0034,
+   "cond2_lo90_gt_m0p005": true,
+   "eligible": false
+  },
+  "A+D20k": {
+   "npdev_merged_unw": 0.662,
+   "gain_vs_AB_npdev_merged": 0.0102,
+   "cond1_gain_ge_0p02": false,
+   "nplib_wtemp_single_diff": 0.0001,
+   "nplib_wtemp_single_lo90": -0.0057,
+   "cond2_lo90_gt_m0p005": false,
+   "eligible": false
+  }
+ },
+ "S2": "A+B",
+ "S2_checkpoints": [
+  "C:/Users/omen/Desktop/envedaCasmi/work/fpnet_a.pt",
+  "C:/Users/omen/Desktop/envedaCasmi/work/fpnet_b.pt"
+ ],
+ "sha256": {
+  "A": "edccf479a2a2e53461a06bc5e1aee4341b22abb32302c4f6d2c45281000d742a",
+  "B": "6f60a22b3c3b21aa48d47328bb9523bdf07cc004bfb72966e0f9713507c24f2e"
+ },
+ "D_step": 20000,
+ "D_trainer_val": null
+}
